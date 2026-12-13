@@ -17,8 +17,8 @@ export const PREFIXES: Record<PrefixKey, { label: string; format: (name: string)
 const LEGACY_PREFIXES: Record<string, PrefixKey> = { obata: "dear", depala: "mrmrs", pavula: "family" };
 
 export const COUPLE = {
-  groom: { si: "සඳුල", en: "Sandula" },
-  bride: { si: "තේජානි", en: "Thejani" },
+  groom: { si: "සඳුන්", en: "Sandun" },
+  bride: { si: "චතුරිකා", en: "Chathurika" },
 };
 export const COUPLE_SIGNATURE = `${COUPLE.bride.en} & ${COUPLE.groom.en}`;
 
