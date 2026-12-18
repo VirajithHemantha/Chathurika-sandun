@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Check, ChevronDown, Copy, Heart, Link2, MessageCircle, Sparkles, Trash2 } from 'lucide-react';
-import { buildGuestUrl, buildInviteMessage, COUPLE_SIGNATURE, displayName, PREFIXES, toPrefixKey, type PrefixKey } from './guest';
+import { buildGuestUrl, buildInviteMessage, COUPLE_SIGNATURE, displayName, greeting, PREFIXES, toPrefixKey, type PrefixKey } from './guest';
 
 interface GeneratedInvite {
   id: string;
@@ -130,7 +130,7 @@ export default function Admin() {
     if (current?.id === id) setCurrent(null);
   };
 
-  const previewGreeting = `Dear ${displayName(guestName.trim() || 'Sanjaya', prefix)} ❤️`;
+  const previewGreeting = `${greeting(guestName.trim() || 'Sanjaya', prefix)} ❤️`;
   const isStale = current !== null && (current.name !== guestName.trim() || current.prefix !== prefix);
 
   return (

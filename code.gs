@@ -1,14 +1,14 @@
 /**
- * Google Apps Script Web App — Janani & Hasun Wedding RSVP
+ * Google Apps Script Web App — Chathurika & Sandun Wedding RSVP
  *
  * Spreadsheet:
- * https://docs.google.com/spreadsheets/d/1qaJkKLh05HuMXUTdbHZzBG2PKUxVvs281HLy1p0MA2g/edit
+ * https://docs.google.com/spreadsheets/d/1CAng7e5cIOsUsYQQZbZRfIJZC1c3axkMAVYg5MJCHRY/edit
  *
  * The "RSVP" sheet (with styled headers) is created automatically on the
  * first submission, or right away by running setupSheets() once.
  */
 
-const SPREADSHEET_ID = "1qaJkKLh05HuMXUTdbHZzBG2PKUxVvs281HLy1p0MA2g";
+const SPREADSHEET_ID = "1CAng7e5cIOsUsYQQZbZRfIJZC1c3axkMAVYg5MJCHRY";
 const TIME_ZONE = "Asia/Colombo";
 
 const SHEETS = {
@@ -93,7 +93,7 @@ function getSheet_(key) {
       .setValues([config.headers])
       .setFontWeight("bold")
       .setFontColor("#FFFFFF")
-      .setBackground("#8C6420")
+      .setBackground("#A31F2B")
       .setHorizontalAlignment("center")
       .setVerticalAlignment("middle");
     sheet.setRowHeight(1, 34);

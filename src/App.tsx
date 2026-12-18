@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MapPin, Phone, Calendar, Clock, ChevronDown } from "lucide-react";
-import { displayName, readGuestFromLocation } from "./guest";
+import { displayName, greeting, readGuestFromLocation } from "./guest";
 
 const INVITATION = {
   couple: {
@@ -32,7 +32,7 @@ const INVITATION = {
 
 const backgroundMusic = "/Sihilel_Wu_Sihineka-Pravegaya_Movie___Bathiya_And_Santhush_Sarigama_lk.mp3";
 const googleScriptUrl =
-  "https://script.google.com/macros/s/AKfycbw-iyolG1eUYx3LqFoHD_lvkbiEhmYUjMDX9iErnNW1WwzHbWsk_0kfCUjjj9biBpzASQ/exec";
+  "https://script.google.com/macros/s/AKfycbz7u1BZSEJmbl4lNa9AREx9eAP7MnSeO-ozCfUKknKeE_na_p1ST4BIaP4XTHU2ysid/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
@@ -58,7 +58,7 @@ function GuestInvite({ name, lang, className = "" }: { name: string; lang: 'si' 
         <span style={{ fontSize: "0.7rem" }}>❖</span>
         <span style={{ width: 34, height: 1, background: "linear-gradient(90deg, #C8102E, transparent)" }}></span>
       </div>
-      <p className="mt-2 max-w-[24ch]" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, color: "#A31F2B", fontSize: "clamp(1.3rem,5.2vw,1.7rem)", lineHeight: 1.35 }}>Dear {name}</p>
+      <p className="mt-2 max-w-[24ch]" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, color: "#A31F2B", fontSize: "clamp(1.3rem,5.2vw,1.7rem)", lineHeight: 1.35 }}>{name}</p>
       <p className="mt-0.5 max-w-[30ch]" style={bodyStyle}>
         {lang === 'si' ? 'අපගේ විශේෂ දිනය අප සමඟ සැමරීමට සාදරයෙන් ආරාධනා කරමු.' : 'We cordially invite you to celebrate our special day with us.'}
       </p>
@@ -550,7 +550,7 @@ export default function WeddingInvitation() {
                       )}
                       {guest && (
                         <p className="mt-auto text-center" style={{ fontFamily: "'Cormorant Garamond', 'Noto Sans Sinhala', Georgia, serif", fontStyle: "italic", fontWeight: 600, fontSize: "2.6cqw", lineHeight: 1.3 }}>
-                          Dear {displayName(guest.name, guest.prefix)}
+                          {greeting(guest.name, guest.prefix)}
                         </p>
                       )}
                     </motion.div>
@@ -696,7 +696,7 @@ Disanayaka`}
             <section id="invitation" className="relative z-10 w-full px-6 py-14 sm:py-20" style={{ background: "linear-gradient(180deg, #F5E0C8 0%, #FBF4EA 40%, #FBF4EA 100%)" }}>
               <div className="relative mx-auto max-w-2xl text-center">
                 {guest && (
-                  <GuestInvite name={displayName(guest.name, guest.prefix)} lang={lang} className="mb-6" />
+                  <GuestInvite name={greeting(guest.name, guest.prefix)} lang={lang} className="mb-6" />
                 )}
                 <div className="mx-auto max-w-[34ch] rounded-[1.5rem] px-5 py-5" style={{ background: "rgba(255, 251, 244, 0.7)", border: "1px solid rgba(200, 16, 46, 0.3)" }}>
                   <p className="whitespace-pre-line text-[1.16rem] leading-[2] text-[#8E1C24]" style={{ fontFamily: `'Noto Sans Sinhala', ${lang === 'en' ? "'Cormorant Garamond'" : "'Abhaya Libre'"}, serif`, fontStyle: lang === 'en' ? "italic" : "normal", fontWeight: 600 }}>
